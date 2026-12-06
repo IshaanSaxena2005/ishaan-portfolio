@@ -6,75 +6,14 @@
     <title>Portfolio</title>
     <!-- ?v= cache-buster: guarantees browsers and GitHub Pages' CDN fetch the
          current stylesheet instead of a stale cached copy. -->
-    <link rel="stylesheet" href="style.css?v=20261107a" />
+    <link rel="stylesheet" href="style.css?v=20261206a" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
     />
     <script src="https://unpkg.com/typed.js@2.0.15/dist/typed.umd.js"></script>
-    <script>
-      // Cover page immediately so the portfolio never flashes before the intro
-      document.documentElement.classList.add('intro-pending');
-
-      // Always open a full reload at the very top so the cinematic intro is
-      // viewed from the beginning. Without this the browser restores the old
-      // scroll position and the intro plays off-screen.
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-      }
-
-      // A global `scroll-behavior: smooth` would turn this reset into a visible
-      // animated scroll, so it is forced to `auto` for the duration of the jump.
-      window.__forceScrollTop = function () {
-        var root = document.documentElement;
-        var prevRoot = root.style.scrollBehavior;
-        var body = document.body;
-        var prevBody = body ? body.style.scrollBehavior : '';
-        root.style.scrollBehavior = 'auto';
-        if (body) body.style.scrollBehavior = 'auto';
-        window.scrollTo(0, 0);
-        root.scrollTop = 0;
-        if (body) body.scrollTop = 0;
-        root.style.scrollBehavior = prevRoot;
-        if (body) body.style.scrollBehavior = prevBody;
-      };
-
-      // Drop any #fragment so the browser cannot jump mid-page before the
-      // intro has played. Guarded for file:// where replaceState may throw.
-      if (location.hash) {
-        try {
-          history.replaceState(null, '', location.pathname + location.search);
-        } catch (err) {
-          /* ignore */
-        }
-      }
-
-      window.__forceScrollTop();
-      window.addEventListener('DOMContentLoaded', window.__forceScrollTop);
-      window.addEventListener('load', window.__forceScrollTop);
-      window.addEventListener('pageshow', window.__forceScrollTop);
-    </script>
   </head>
   <body>
-    <!-- Cinematic Intro Overlay — letters driven by script.js -->
-    <div id="cinematic-intro" class="cinematic-intro" aria-hidden="true">
-      <canvas id="intro-particles" class="intro-particles" aria-hidden="true"></canvas>
-      <div class="intro-lighting" aria-hidden="true"></div>
-      <div class="intro-stage" id="intro-stage">
-        <div class="intro-letters" id="intro-letters" aria-label="ISHAAN"></div>
-      </div>
-      <!-- Intro-only portrait: large cinematic reveal of the original PNG,
-           then the whole intro composition dissolves into particles. -->
-      <div class="intro-portrait" id="intro-portrait" aria-hidden="true">
-        <img
-          class="intro-portrait-img"
-          id="intro-portrait-img"
-          src="Linkedin profile.png"
-          alt=""
-          draggable="false"
-        />
-      </div>
-    </div>
 
     <!-- Reusable cinematic background video — one fixed layer for every
          section AFTER the hero (About, Skills, Projects, Experience,
@@ -116,7 +55,7 @@
       </nav>
     </header>
 
-    <section class="home reveal" id="home">
+    <section class="home" id="home">
       <div class="home-content">
         <h3>HELLO, IT'S ME</h3>
         <h1>Ishaan Saxena</h1>

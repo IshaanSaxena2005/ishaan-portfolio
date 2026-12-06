@@ -38,454 +38,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Lock scroll while cinematic intro plays */
-html.intro-pending,
-html.intro-pending body,
-body.intro-active {
-  overflow: hidden;
-  height: 100%;
-}
-
-/* ========================================
-   CINEMATIC INTRO
-   ======================================== */
-.cinematic-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-  overflow: hidden;
-  pointer-events: auto;
-  will-change: transform;
-}
-
-.cinematic-intro[hidden],
-html.intro-done .cinematic-intro {
-  display: none !important;
-  pointer-events: none;
-}
-
-.intro-particles {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.intro-lighting {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 42%, rgba(168, 85, 247, 0.22) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(124, 58, 237, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 35% 28% at 80% 20%, rgba(192, 132, 252, 0.1) 0%, transparent 70%);
-  animation: introLightPulse 4s ease-in-out infinite alternate;
-}
-
-@keyframes introLightPulse {
-  from { opacity: 0.75; }
-  to { opacity: 1; }
-}
-
-.intro-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.intro-letters {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.intro-letter {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cinzel', serif;
-  font-weight: 700;
-  color: #f8f6ff;
-  /* Ultra-HD 3D dark chrome metallic effect with purple reflections */
-  background: linear-gradient(
-    180deg,
-    #3a3a4a 0%,
-    #1a1a2e 15%,
-    #252535 30%,
-    #1a1a2e 50%,
-    #252535 70%,
-    #1a1a2e 85%,
-    #3a3a4a 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  /* Multiple layered shadows for true 3D extrusion depth */
-  text-shadow:
-    /* Front face highlight */
-    0 0 1px rgba(255, 255, 255, 0.9),
-    0 0 2px rgba(255, 255, 255, 0.6),
-    /* Top light edge */
-    0 -1px 0 rgba(255, 255, 255, 0.3),
-    /* Purple glow */
-    0 0 20px rgba(168, 85, 247, 0.6),
-    0 0 40px rgba(139, 92, 246, 0.4),
-    0 0 60px rgba(124, 58, 237, 0.25),
-    /* 3D extrusion layers - depth perception */
-    1px 1px 0 rgba(60, 50, 80, 0.9),
-    2px 2px 0 rgba(55, 45, 75, 0.85),
-    3px 3px 0 rgba(50, 40, 70, 0.8),
-    4px 4px 0 rgba(45, 35, 65, 0.75),
-    5px 5px 0 rgba(40, 30, 60, 0.7),
-    6px 6px 0 rgba(35, 25, 55, 0.65),
-    7px 7px 0 rgba(30, 20, 50, 0.6),
-    8px 8px 0 rgba(25, 15, 45, 0.55),
-    9px 9px 0 rgba(20, 10, 40, 0.5),
-    10px 10px 0 rgba(15, 5, 35, 0.45),
-    /* Shadow for depth */
-    0 12px 24px rgba(0, 0, 0, 0.8),
-    0 20px 40px rgba(0, 0, 0, 0.6),
-    /* Ambient purple reflection from bottom */
-    0 25px 50px rgba(168, 85, 247, 0.15);
-  /* Add subtle inner glow for bevelled edge effect */
-  filter: drop-shadow(0 0 3px rgba(192, 132, 252, 0.3));
-  opacity: 0;
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity, filter, font-size;
-  user-select: none;
-  white-space: pre;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.intro-letter.is-space {
-  visibility: hidden;
-  text-shadow: none;
-}
-
-.intro-letter.is-falling {
-  animation: letterFall 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-  animation-delay: var(--fall-delay, 0s);
-}
-
-@keyframes letterFall {
-  0% {
-    transform: translate3d(var(--x), calc(var(--y) - 115vh), 0);
-    opacity: 0;
-  }
-  45% {
-    opacity: 1;
-  }
-  68% {
-    transform: translate3d(var(--x), calc(var(--y) + 0.04em), 0);
-    opacity: 1;
-  }
-  80% {
-    transform: translate3d(var(--x), calc(var(--y) - 0.025em), 0);
-  }
-  90% {
-    transform: translate3d(var(--x), calc(var(--y) + 0.008em), 0);
-  }
-  100% {
-    transform: translate3d(var(--x), var(--y), 0);
-    opacity: 1;
-  }
-}
-
-.intro-letter.is-morphing {
-  transition: none;
-  filter: blur(0);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
-
-.intro-letter.is-settled-title {
-  font-weight: 700;
-  color: #f8f6ff;
-  /* Same 3D metallic effect as base .intro-letter to match ISHAAN brightness */
-  background: linear-gradient(
-    180deg,
-    #3a3a4a 0%,
-    #1a1a2e 15%,
-    #252535 30%,
-    #1a1a2e 50%,
-    #252535 70%,
-    #1a1a2e 85%,
-    #3a3a4a 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow:
-    /* Front face highlight - same as base */
-    0 0 1px rgba(255, 255, 255, 0.9),
-    0 0 2px rgba(255, 255, 255, 0.6),
-    /* Top light edge - same as base */
-    0 -1px 0 rgba(255, 255, 255, 0.3),
-    /* Purple glow - same intensity as base ISHAAN */
-    0 0 20px rgba(168, 85, 247, 0.6),
-    0 0 40px rgba(139, 92, 246, 0.4),
-    0 0 60px rgba(124, 58, 237, 0.25),
-    /* 3D extrusion layers - same as base */
-    1px 1px 0 rgba(60, 50, 80, 0.9),
-    2px 2px 0 rgba(55, 45, 75, 0.85),
-    3px 3px 0 rgba(50, 40, 70, 0.8),
-    4px 4px 0 rgba(45, 35, 65, 0.75),
-    5px 5px 0 rgba(40, 30, 60, 0.7),
-    6px 6px 0 rgba(35, 25, 55, 0.65),
-    7px 7px 0 rgba(30, 20, 50, 0.6),
-    8px 8px 0 rgba(25, 15, 45, 0.55),
-    9px 9px 0 rgba(20, 10, 40, 0.5),
-    10px 10px 0 rgba(15, 5, 35, 0.45),
-    /* Shadow for depth - same as base */
-    0 12px 24px rgba(0, 0, 0, 0.8),
-    0 20px 40px rgba(0, 0, 0, 0.6),
-    /* Ambient purple reflection - same as base */
-    0 25px 50px rgba(168, 85, 247, 0.15);
-  filter: drop-shadow(0 0 3px rgba(192, 132, 252, 0.3));
-}
-
-/* ========================================
-   INTRO-ONLY: Portrait reveal → travels into the home circle
-   Scoped under .intro-portrait — never affects the main portfolio
-   ======================================== */
-.intro-portrait {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 4;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-  /* SEAMLESS BLEND — horizontal axis.
-     The source bitmap is a square whose lower ~20% is a fully opaque,
-     edge-to-edge block, so the raw PNG reads as a rectangle. This mask
-     dissolves the left/right edges into the dark background while the whole
-     central column (hair, face, glasses, suit) stays at full opacity.
-     Percentages resolve against this element's own box, so the mask scales
-     and travels together with the portrait. no-repeat is required so the mask
-     never tiles outside the box (which would leak the image's drop-shadow
-     back in past the faded edges). */
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.4) 6%,
-    rgba(0, 0, 0, 0.8) 12%,
-    rgba(0, 0, 0, 1) 20%,
-    rgba(0, 0, 0, 1) 80%,
-    rgba(0, 0, 0, 0.8) 88%,
-    rgba(0, 0, 0, 0.4) 94%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.4) 6%,
-    rgba(0, 0, 0, 0.8) 12%,
-    rgba(0, 0, 0, 1) 20%,
-    rgba(0, 0, 0, 1) 80%,
-    rgba(0, 0, 0, 0.8) 88%,
-    rgba(0, 0, 0, 0.4) 94%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  /* Explicit (rather than the auto default) so the hand-off settle can
-     interpolate mask-size from exactly the element's own box outward. */
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-}
-
-/* The intro portrait shows ONLY the original PNG — no circle frame, border,
-   ring or glow. A restrained drop-shadow (which follows the image's own
-   silhouette/alpha) gives depth without adding a decorative shape or any
-   background behind the transparent areas. */
-.intro-portrait-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.62))
-    drop-shadow(0 0 34px rgba(168, 85, 247, 0.16));
-  z-index: 1;
-  /* SEAMLESS BLEND — vertical axis.
-     The bottom 20% of the bitmap is a solid, full-width opaque block, so this
-     dissolves the lower edge (shoulders / suit) into the background over a long
-     gradient, ending at fully transparent so no straight horizontal boundary
-     can survive. Everything above 80% height stays at full opacity, keeping the
-     head, hair, glasses and features perfectly sharp. */
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) 80%,
-    rgba(0, 0, 0, 0.82) 86%,
-    rgba(0, 0, 0, 0.56) 91%,
-    rgba(0, 0, 0, 0.3) 96%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) 80%,
-    rgba(0, 0, 0, 0.82) 86%,
-    rgba(0, 0, 0, 0.56) 91%,
-    rgba(0, 0, 0, 0.3) 96%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  /* Explicit (rather than the auto default) so the hand-off settle can
-     interpolate mask-size from exactly the element's own box outward. */
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-}
-
-/* HAND-OFF SETTLE — the portrait has landed exactly on the circle, so both
-   blend masks have done their job: the border-radius now clips every straight
-   bitmap edge. What is left of them is only a dimming of the circle's lower
-   and side crescents, which would make the frame's interior jump in brightness
-   the moment the real photo is revealed underneath. Stretching the masks past
-   their own box (mask-size IS interpolable — unlike mask-image gradients)
-   carries every masked pixel to full opacity, and it is done while the circle
-   is still empty, so the reveal itself changes nothing on screen.
-   The end values are the smallest ones that clear each gradient's opaque
-   plateau, which is what keeps the change spread across the whole transition:
-   the vertical fade ends at 80% of the mask box, so 100% -> 125% already makes
-   the image fully opaque (with margin: 130%); the horizontal one is only
-   opaque between 20% and 80% of its width, so it needs 1/0.6 ≈ 167% (with
-   margin: 170%). Overshooting would saturate within the first frames and
-   reintroduce the very jump this is removing. mask-position only matters once
-   the mask is larger than the box. */
-.intro-portrait.landed {
-  -webkit-mask-size: 170% 100%;
-  mask-size: 170% 100%;
-  -webkit-mask-position: 50% 0;
-  mask-position: 50% 0;
-  transition: -webkit-mask-size 0.3s linear, mask-size 0.3s linear;
-}
-.intro-portrait.landed .intro-portrait-img {
-  -webkit-mask-size: 100% 130%;
-  mask-size: 100% 130%;
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
-  transition: -webkit-mask-size 0.3s linear, mask-size 0.3s linear;
-}
-
-/* Lift the settled PORTFOLIO title while the portrait appears below it.
-   Title styling/typography/timing untouched — this only shifts its position. */
-.cinematic-intro.stage-portrait .intro-letters {
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: translateY(-40vh);
-}
-
-/* The PORTFOLIO title clears first, and only then does the backdrop hand the
-   screen over to the portfolio — so the title never lingers over the site as
-   it appears. The title's styling and the ISHAAN → PORTFOLIO morph are
-   untouched; only this exit timing changes. */
-.cinematic-intro.stage-travel .intro-stage {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-/* Fade the intro backdrop away as the portrait travels into the portfolio,
-   so the real circle is visible at the destination. The 0.4s hold lines the
-   portfolio's appearance up with the end of the title's exit. */
-.cinematic-intro.stage-travel {
-  background-color: transparent;
-  transition: background-color 0.9s ease 0.4s;
-}
-.cinematic-intro.stage-travel .intro-particles,
-.cinematic-intro.stage-travel .intro-lighting {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-/* PARTICLE DISSOLUTION stage: the title and portrait DOM layers are hidden
-   inline (transition: none) in the very frame the dissolve-replica canvas
-   first paints, so only the backdrop and ambient layers exit via CSS here.
-   The canvas sits above every intro layer and is removed on completion. */
-.intro-dissolve-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 6;
-  pointer-events: none;
-}
-/* Backdrop cross-fades to transparent a beat after the dissolution starts,
-   revealing the black-and-white hero beneath as the fragments drift and
-   dim — no blank screen, no flash, hero portrait never touched. */
-.cinematic-intro.stage-dissolve {
-  background-color: transparent;
-  transition: background-color 1.25s ease 0.3s;
-}
-.cinematic-intro.stage-dissolve .intro-lighting,
-.cinematic-intro.stage-dissolve .intro-particles {
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-
-@media (max-width: 768px) {
-  .cinematic-intro.stage-portrait .intro-letters {
-    transform: translateY(-35vh);
-  }
-}
-
-/* Curtain slides down, revealing portfolio top → bottom */
-.cinematic-intro.stage-reveal {
-  animation: curtainReveal 1.25s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-@keyframes curtainReveal {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 105%, 0);
-  }
-}
-
-.cinematic-intro.stage-reveal::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 90px;
-  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
-  pointer-events: none;
-  z-index: 5;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro-lighting {
-    animation: none;
-  }
-  .intro-letter.is-falling,
-  .cinematic-intro.stage-reveal {
-    animation: none !important;
-  }
-}
-
 /* ======================================================================
    CINEMATIC BACKGROUND VIDEO — one reusable layer for every section
    AFTER the hero.
@@ -668,12 +220,6 @@ html.intro-done .cinematic-intro {
   padding: 0 60px;
   border-bottom: 1px solid var(--border-color);
 }
-/* Old-portfolio navbar entrance — plays once, but only AFTER the intro
-   overlay has fully disappeared (html.intro-done), so the logo and links
-   slide in visibly instead of animating behind the intro. While
-   intro-pending the elements hold opacity 0 behind the opaque overlay, so
-   the class hand-off never flashes them. If JS ever fails, neither class
-   applies and the bar stays statically visible (never stuck invisible). */
 .logo {
   font-size: 28px;
   font-weight: 600;
@@ -681,6 +227,8 @@ html.intro-done .cinematic-intro {
   text-decoration: none;
   cursor: default;
   letter-spacing: -0.5px;
+  opacity: 0;
+  animation: slideRight 1s ease forwards;
 }
 .navbar a {
   display: inline-block;
@@ -691,24 +239,8 @@ html.intro-done .cinematic-intro {
   text-decoration: none;
   transition: 0.3s ease;
   letter-spacing: 0.3px;
-}
-html.intro-pending .logo,
-html.intro-pending .navbar a,
-html.intro-pending .home-content h3,
-html.intro-pending .home-content h1,
-html.intro-pending .home-content p,
-html.intro-pending .home-buttons,
-html.intro-pending .home-sci a {
-  opacity: 0;
-}
-html.intro-done .logo {
-  opacity: 0;
-  animation: slideRight 1s ease forwards;
-}
-html.intro-done .navbar a {
   opacity: 0;
   animation: slideTop 0.5s ease forwards;
-  /* One link every 0.2s, rising from below — the old sheet's stagger. */
   animation-delay: calc(0.2s * var(--i));
 }
 .navbar a:hover, .navbar a.active {
@@ -838,47 +370,52 @@ html.intro-done .navbar a {
   margin-bottom: 34px;
 }
 
-/* Hero text entrance — the old portfolio's slide set, replayed once the
-   intro overlay is gone (html.intro-done) and the hero is actually on
-   screen. A coordinated sequence instead of everything at once: greeting
-   slides down, name from the left, role up from below, description from the
-   right, then the social icons one after another (their own 0.15s stagger
-   via --i, anchored at 1.05s so they follow the paragraph). */
-html.intro-done .home-content h3 {
+/* Hero & portrait entrance animations — play immediately on page load */
+@keyframes heroPortraitIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.home-content h3 {
   opacity: 0;
   animation: slideBottom 1s ease forwards 0.15s;
 }
-html.intro-done .home-content h1 {
+.home-content h1 {
   opacity: 0;
   animation: slideRight 1s ease forwards 0.4s;
 }
-html.intro-done .home-content h3:nth-of-type(2) {
+.home-content h3:nth-of-type(2) {
+  opacity: 0;
   animation: slideTop 1s ease forwards 0.75s;
 }
-html.intro-done .home-content p {
+.home-content p {
   opacity: 0;
   animation: slideLeft 1s ease forwards 0.95s;
 }
-html.intro-done .home-buttons {
-  opacity: 0;
-  animation: slideLeft 1s ease forwards 1.15s;
-}
-html.intro-done .home-sci a {
+.home-sci a {
   opacity: 0;
   animation: slideLeft 1s ease forwards;
   animation-delay: calc(1.05s + (var(--i) - 8) * 0.15s);
 }
-/* Interrupted or visits after the animations are gone: never leave the
-   entrance-locked elements invisible (reduced motion included). */
+.home-photo .profile-pic {
+  animation: heroPortraitIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html.intro-done .logo,
-  html.intro-done .navbar a,
-  html.intro-done .home-content h3,
-  html.intro-done .home-content h1,
-  html.intro-done .home-content h3:nth-of-type(2),
-  html.intro-done .home-content p,
-  html.intro-done .home-buttons,
-  html.intro-done .home-sci a {
+  .logo,
+  .navbar a,
+  .home-content h3,
+  .home-content h1,
+  .home-content h3:nth-of-type(2),
+  .home-content p,
+  .home-sci a,
+  .home-photo .profile-pic {
     opacity: 1 !important;
     animation: none !important;
     transform: none !important;
@@ -1004,11 +541,6 @@ html.intro-done .home-sci a {
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
-}
-
-/* While intro portrait is travelling, blank the main photo until landing */
-.home-photo.is-awaiting .profile-pic {
-  opacity: 0;
 }
 
 /* About Section - Circular frame only */
