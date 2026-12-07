@@ -646,6 +646,8 @@ body {
 }
 
 .stat-card-top {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -673,6 +675,8 @@ body {
 }
 
 .stat-card-body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1856,6 +1860,12 @@ body {
    are visually identical to the previous flat layout; they only separate
    once the card tilts.
    --------------------------------------------------------------------- */
+.about-stat-card > .stat-card-top {
+  transform: translateZ(26px);
+}
+.about-stat-card > .stat-card-body {
+  transform: translateZ(22px);
+}
 .skill-card > .card-header {
   transform: translateZ(38px);
 }
