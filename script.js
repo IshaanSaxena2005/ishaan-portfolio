@@ -409,3 +409,98 @@ window.addEventListener('scroll', () => {
   }
   applyMotionPreference();
 })();
+
+/* ======================================================================
+   ABOUT STATISTICS — Animated number counting with coordinated timings
+   ====================================================================== */
+(function initAboutStatsCounter() {
+  const aboutSection = document.getElementById('about');
+  const counters = document.querySelectorAll('.about-stat-card .stat-number');
+  if (!aboutSection || !counters.length) return;
+
+  const reduceMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const CARD_TIMINGS = [
+    { delay: 120, duration: 1050 },
+    { delay: 240, duration: 1350 },
+    { delay: 360, duration: 1200 },
+    { delay: 480, duration: 1100 }
+  ];
+
+  function formatValue(el, current) {
+    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    const pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    const unit = el.getAttribute('data-unit') || '';
+
+    let text;
+    if (decimals > 0) {
+      text = current.toFixed(decimals);
+    } else {
+      text = String(Math.round(current));
+      if (pad > 0) text = text.padStart(pad, '0');
+    }
+
+    if (unit) {
+      el.innerHTML = text + ' <small class="stat-unit">' + unit + '</small>';
+    } else {
+      el.textContent = text + suffix;
+    }
+  }
+
+  function animateCounter(el, index) {
+    const target = parseFloat(el.getAttribute('data-target') || '0');
+    if (reduceMotion) {
+      formatValue(el, target);
+      return;
+    }
+
+    const timing = CARD_TIMINGS[index] || { delay: index * 120, duration: 1150 };
+    formatValue(el, 0);
+
+    setTimeout(() => {
+      const start = performance.now();
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / timing.duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        formatValue(el, target * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          formatValue(el, target);
+        }
+      }
+      requestAnimationFrame(tick);
+    }, timing.delay);
+  }
+
+  let hasAnimated = false;
+  function runAllCounters() {
+    if (hasAnimated) return;
+    hasAnimated = true;
+    counters.forEach((el, idx) => animateCounter(el, idx));
+  }
+
+  if (reduceMotion) {
+    runAllCounters();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runAllCounters();
+          observer.disconnect();
+        }
+      });
+    },
+    { threshold: 0.2, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  observer.observe(aboutSection);
+})();
