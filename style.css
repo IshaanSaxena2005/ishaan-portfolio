@@ -1578,6 +1578,18 @@ body {
   .about {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 3rem;
+  }
+  .about-text {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .about-stats {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .about-stat-card {
+    text-align: left;
   }
   .contact {
     grid-template-columns: 1fr;
@@ -1674,11 +1686,23 @@ body {
   .about {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 3rem;
+    gap: 2.5rem;
     padding: 80px 6%;
   }
-  .About-photo {
-    max-width: 300px;
+  .about-stats {
+    gap: 14px;
+  }
+  .about-stat-card {
+    min-height: 142px;
+    padding: 20px 18px;
+    text-align: left;
+  }
+  .stat-number {
+    font-size: clamp(28px, 7.2vw, 38px);
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1.1px;
   }
   .skills-section, .projects, .experience, .certifications, .education, .contact {
     padding: 80px 6%;
