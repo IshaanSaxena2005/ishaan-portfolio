@@ -599,6 +599,107 @@ body {
   transform: translateY(0) scale(0.98);
 }
 
+/* About Statistics 2x2 Grid */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.about-stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 168px;
+  padding: 26px 24px 24px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(circle at 92% 10%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 58%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 48%, rgba(12, 12, 18, 0.94) 100%),
+    var(--bg-elevated);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.4s ease,
+    transform 0.7s var(--surface-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 0.65s ease;
+}
+
+.about-stat-card:hover {
+  border-color: rgba(168, 85, 247, 0.42);
+  box-shadow:
+    0 22px 46px -18px rgba(0, 0, 0, 0.8),
+    0 0 28px -10px rgba(168, 85, 247, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  color: var(--accent-purple);
+  font-size: 17px;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.about-stat-card:hover .stat-card-icon {
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(168, 85, 247, 0.4);
+  transform: translateY(-1px);
+}
+
+.stat-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stat-number {
+  font-size: clamp(34px, 3vw, 46px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.2px;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.stat-unit {
+  font-size: 0.48em;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #C084FC;
+  margin-left: 3px;
+}
+
+.stat-label {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
 /* Premium Skills Section - Monochrome */
 .skills-section {
   padding: 120px 8%;
