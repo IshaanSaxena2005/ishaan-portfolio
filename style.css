@@ -543,73 +543,16 @@ body {
   mask-size: 100% 100%;
 }
 
-/* About Section - Circular frame only */
+/* About Section - Two-column layout with animated statistics grid */
 .about {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 4rem;
-  padding: 100px 8%;
+  gap: 4.5rem;
+  padding: 110px 8%;
 }
-/* Portrait frame — one clean outer card with a single circular portrait
-   inside it (matches about.png): rounded-rect glass card, indigo ambient
-   glow behind the head, thin violet ring around the photo. There is no
-   second/nested frame anywhere. */
-.about-img {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  /* Card is slightly landscape (650 x 480 in the reference), so the circle
-     fills the card height and only leaves the wider side margins. */
-  aspect-ratio: 13 / 9.6;
-  padding: clamp(16px, 4.4%, 26px);
-  border-radius: 28px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  /* Hero theme: the card's old blue radial glow is neutral charcoal now. */
-  background:
-    radial-gradient(circle at 50% 46%, rgba(58, 58, 66, 0.26) 0%, rgba(28, 28, 34, 0.10) 46%, rgba(0, 0, 0, 0) 74%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 46%),
-    #0b0b11;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
-}
-.about-photo-ring {
-  position: relative;
-  height: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: 2px solid rgba(168, 85, 247, 0.85);
-  box-shadow:
-    0 0 22px rgba(168, 85, 247, 0.40),
-    0 0 60px rgba(96, 88, 220, 0.25),
-    inset 0 0 18px rgba(0, 0, 0, 0.45);
-  transition: box-shadow 0.4s ease, transform 0.4s var(--surface-ease, ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .about-img:hover .about-photo-ring {
-    box-shadow:
-      0 0 30px rgba(168, 85, 247, 0.55),
-      0 0 80px rgba(96, 88, 220, 0.32),
-      inset 0 0 18px rgba(0, 0, 0, 0.45);
-  }
-}
-.About-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  /* Square source (500x500 LinkedIn photo) in a square ring: cover crops
-     nothing of the face, only the transparent corners. */
-  object-fit: cover;
-  object-position: center;
-  border: none;
-  /* Colored portrait: the photo keeps its natural colors instead of the
-     grayscale hero treatment the rest of the stage uses. */
-  filter: none;
+.about-text {
+  max-width: 620px;
 }
 .about-text h2 {
   font-size: 36px;
@@ -2214,7 +2157,8 @@ body {
 .project-showcase-card,
 .timeline-item,
 .edu-item,
-.about-img {
+.about-stats,
+.about-stat-card {
   min-width: 0;
 }
 .cert-header h3 {
