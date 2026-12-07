@@ -607,7 +607,8 @@ body {
   width: 100%;
 }
 
-.about-stat-card {
+.about-stat-card,
+.about-stat-card.tilt-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -629,6 +630,11 @@ body {
     box-shadow 0.4s ease,
     transform 0.7s var(--surface-ease, cubic-bezier(0.16, 1, 0.3, 1)),
     opacity 0.65s ease;
+}
+
+.about-stat-card.is-tilting {
+  transition: border-color 0.35s ease, box-shadow 0.4s ease;
+  transition-delay: 0s !important;
 }
 
 .about-stat-card:hover {
@@ -698,6 +704,43 @@ body {
   text-transform: uppercase;
   color: var(--text-secondary);
   line-height: 1.35;
+}
+
+/* Staggered 3D card entrance with coordinated per-card timings */
+.about.reveal .about-stat-card {
+  opacity: 0;
+  transform: perspective(900px) translateY(28px) rotateX(8deg) scale(0.96);
+}
+
+.about.reveal.active .about-stat-card {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+}
+
+.about.reveal.active .about-stat-card:nth-child(1) {
+  transition-delay: 0.08s;
+  transition-duration: 0.68s;
+}
+.about.reveal.active .about-stat-card:nth-child(2) {
+  transition-delay: 0.20s;
+  transition-duration: 0.76s;
+}
+.about.reveal.active .about-stat-card:nth-child(3) {
+  transition-delay: 0.32s;
+  transition-duration: 0.84s;
+}
+.about.reveal.active .about-stat-card:nth-child(4) {
+  transition-delay: 0.44s;
+  transition-duration: 0.92s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about.reveal .about-stat-card,
+  .about.reveal.active .about-stat-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Premium Skills Section - Monochrome */
