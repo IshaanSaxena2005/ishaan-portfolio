@@ -2158,7 +2158,7 @@ body {
 
 /* Distinct Education Timeline Entrance Animation */
 .edu-timeline::before {
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
 }
 .education.reveal.active .edu-timeline::before {
   transform: translateX(-50%) scaleY(1);
@@ -2217,17 +2217,17 @@ body {
   transform: translateX(0) scale(1);
 }
 
-.education.reveal.active .edu-item:nth-child(1) .edu-dot { transition-delay: 0.16s; }
-.education.reveal.active .edu-item:nth-child(1) .edu-connector { transition-delay: 0.22s; }
-.education.reveal.active .edu-item:nth-child(1) .edu-card { transition-delay: 0.20s; }
+.education.reveal.active .edu-item:nth-child(1) .edu-dot { transition-delay: 0.26s; }
+.education.reveal.active .edu-item:nth-child(1) .edu-connector { transition-delay: 0.32s; }
+.education.reveal.active .edu-item:nth-child(1) .edu-card { transition-delay: 0.30s; }
 
-.education.reveal.active .edu-item:nth-child(2) .edu-dot { transition-delay: 0.32s; }
-.education.reveal.active .edu-item:nth-child(2) .edu-connector { transition-delay: 0.38s; }
-.education.reveal.active .edu-item:nth-child(2) .edu-card { transition-delay: 0.36s; }
+.education.reveal.active .edu-item:nth-child(2) .edu-dot { transition-delay: 0.40s; }
+.education.reveal.active .edu-item:nth-child(2) .edu-connector { transition-delay: 0.46s; }
+.education.reveal.active .edu-item:nth-child(2) .edu-card { transition-delay: 0.44s; }
 
-.education.reveal.active .edu-item:nth-child(3) .edu-dot { transition-delay: 0.48s; }
-.education.reveal.active .edu-item:nth-child(3) .edu-connector { transition-delay: 0.54s; }
-.education.reveal.active .edu-item:nth-child(3) .edu-card { transition-delay: 0.52s; }
+.education.reveal.active .edu-item:nth-child(3) .edu-dot { transition-delay: 0.54s; }
+.education.reveal.active .edu-item:nth-child(3) .edu-connector { transition-delay: 0.60s; }
+.education.reveal.active .edu-item:nth-child(3) .edu-card { transition-delay: 0.58s; }
 
 @media (prefers-reduced-motion: reduce) {
   .edu-timeline::before {
