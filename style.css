@@ -2177,14 +2177,42 @@ body {
   .edu-timeline::before {
     left: 20px;
   }
-  .edu-item.right, .edu-item.left {
+  .edu-item.right,
+  .edu-item.left {
     width: 100%;
     left: 0;
-    padding-left: 60px;
+    padding: 0 0 0 52px;
+    margin-bottom: 32px;
     justify-content: flex-start;
   }
-  .edu-dot {
+  .edu-item.right .edu-dot,
+  .edu-item.left .edu-dot {
     left: 20px;
+    right: auto;
+    transform: translateX(-50%) scale(0.4);
+  }
+  .education.reveal.active .edu-item.right .edu-dot,
+  .education.reveal.active .edu-item.left .edu-dot {
+    transform: translateX(-50%) scale(1);
+  }
+  .edu-item.right .edu-connector,
+  .edu-item.left .edu-connector {
+    left: 27px;
+    right: auto;
+    width: 25px;
+    transform-origin: left center;
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.65), rgba(168, 85, 247, 0.1));
+  }
+  .edu-item.left .edu-card {
+    transform: translateX(22px) scale(0.97);
+  }
+  .edu-card,
+  .edu-card.tilt-card {
+    max-width: 100%;
+    padding: 22px 20px;
+  }
+  .edu-card h3 {
+    font-size: 17.5px;
   }
   .radial-bars {
     gap: 22px 12px;
