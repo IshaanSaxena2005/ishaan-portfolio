@@ -861,37 +861,151 @@ body {
   height: 6px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 3px;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
 }
 .progress {
+  position: relative;
+  width: 0;
   height: 100%;
   border-radius: 3px;
-  background: var(--accent-purple);
-  box-shadow: none;
-  transform-origin: left;
-  transform: scaleX(0);
+  background: linear-gradient(90deg, #7e22ce 0%, var(--accent-purple) 65%, #c084fc 100%);
+  box-shadow: 0 0 0 rgba(168, 85, 247, 0);
+  will-change: width, box-shadow;
 }
+
+/* Endpoint glowing particle (::after) + arrival sparkle (::before) */
+.progress::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #e9d5ff 45%, var(--accent-purple) 100%);
+  box-shadow: 0 0 8px 1px rgba(168, 85, 247, 0.55);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.7);
+  pointer-events: none;
+}
+
+.progress::before {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ffffff 0%, #e9d5ff 45%, rgba(192, 132, 252, 0.85) 100%);
+  clip-path: polygon(
+    50% 0%, 60% 40%, 100% 50%, 60% 60%,
+    50% 100%, 40% 60%, 0% 50%, 40% 40%
+  );
+  opacity: 0;
+  transform: translateY(-50%) scale(0) rotate(0deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Staggered timing across cards and skill bars */
+.skill-card:nth-child(1) { --card-delay: 0s; }
+.skill-card:nth-child(2) { --card-delay: 0.1s; }
+.skill-card:nth-child(3) { --card-delay: 0.2s; }
+
+.skill-item:nth-child(1) { --item-delay: 0.08s; }
+.skill-item:nth-child(2) { --item-delay: 0.18s; }
+.skill-item:nth-child(3) { --item-delay: 0.28s; }
+.skill-item:nth-child(4) { --item-delay: 0.38s; }
+.skill-item:nth-child(5) { --item-delay: 0.48s; }
+
+.skill-item .progress {
+  --bar-delay: calc(var(--card-delay, 0s) + var(--item-delay, 0s));
+}
+
 /* Trigger progress animation when skill section is revealed */
 .reveal.active .progress {
-  animation: progress-fill 1.5s cubic-bezier(0.1, 0.5, 0.1, 1) forwards;
+  animation:
+    progress-fill 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0s) forwards,
+    progress-line-glow 1.2s ease-out var(--bar-delay, 0s) forwards;
 }
 
-.p-100 { width: 100%; }
-.p-95 { width: 95%; }
-.p-90 { width: 90%; }
-.p-85 { width: 85%; }
-.p-80 { width: 80%; }
-.p-75 { width: 75%; }
-.p-70 { width: 70%; }
-.p-65 { width: 65%; }
-.p-60 { width: 60%; }
-.p-55 { width: 55%; }
-.p-50 { width: 50%; }
+.reveal.active .progress::after {
+  animation: progress-endpoint-glow 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0s) forwards;
+}
+
+.reveal.active .progress::before {
+  animation: progress-endpoint-sparkle 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0s) forwards;
+}
+
+.p-100 { --p: 100%; }
+.p-95 { --p: 95%; }
+.p-90 { --p: 90%; }
+.p-85 { --p: 85%; }
+.p-80 { --p: 80%; }
+.p-75 { --p: 75%; }
+.p-70 { --p: 70%; }
+.p-65 { --p: 65%; }
+.p-60 { --p: 60%; }
+.p-55 { --p: 55%; }
+.p-50 { --p: 50%; }
 
 @keyframes progress-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  0% { width: 0; }
+  100% { width: var(--p, 0%); }
+}
+
+@keyframes progress-line-glow {
+  0% {
+    box-shadow: 0 0 6px rgba(168, 85, 247, 0.25);
+  }
+  55% {
+    box-shadow:
+      0 0 12px rgba(168, 85, 247, 0.55),
+      0 0 4px rgba(216, 180, 254, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.28);
+  }
+}
+
+@keyframes progress-endpoint-glow {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.5);
+  }
+  18% {
+    opacity: 0.85;
+    transform: translateY(-50%) scale(0.8);
+    box-shadow: 0 0 8px 1px rgba(168, 85, 247, 0.65);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.28);
+    box-shadow:
+      0 0 13px 2px rgba(192, 132, 252, 0.85),
+      0 0 22px 4px rgba(168, 85, 247, 0.45);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(0.92);
+    box-shadow: 0 0 8px 1px rgba(168, 85, 247, 0.52);
+  }
+}
+
+@keyframes progress-endpoint-sparkle {
+  0%, 72% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0) rotate(0deg);
+  }
+  85% {
+    opacity: 0.95;
+    transform: translateY(-50%) scale(1.05) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.35) rotate(45deg);
+  }
 }
 
 /* Professional Skills (Radial Bars) */
@@ -2481,6 +2595,8 @@ body {
      final state instead of animating (all values stay fully visible). */
   .reveal,
   .reveal.active .progress,
+  .reveal.active .progress::before,
+  .reveal.active .progress::after,
   .reveal.active .progress-bar-circle,
   .reveal.active .path,
   .reveal.active .radial-bar .percentage,
@@ -2489,5 +2605,11 @@ body {
     animation-duration: 0.001s !important;
     animation-delay: 0s !important;
     transition-delay: 0s !important;
+  }
+  .progress {
+    width: var(--p, 0%);
+  }
+  .progress::before {
+    display: none !important;
   }
 }
