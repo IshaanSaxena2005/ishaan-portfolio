@@ -6,7 +6,7 @@
     <title>Portfolio</title>
     <!-- ?v= cache-buster: guarantees browsers and GitHub Pages' CDN fetch the
          current stylesheet instead of a stale cached copy. -->
-    <link rel="stylesheet" href="style.css?v=20261208b" />
+    <link rel="stylesheet" href="style.css?v=20261208c" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -735,36 +735,60 @@
     <section class="education reveal" id="education">
       <h1 class="sub-title">My <span>Education</span></h1>
       <div class="edu-timeline">
-        <div class="edu-dot dot-1"></div>
-        <div class="edu-item right tilt-card" data-tilt data-tilt-axis="y">
+        <article class="edu-item right tilt-card" data-tilt data-tilt-max="4" data-tilt-max-glare="0.14">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <span class="edu-connector" aria-hidden="true"></span>
           <div class="edu-card">
+            <div class="edu-card-header">
+              <span class="edu-icon" aria-hidden="true">
+                <i class="bx bxs-graduation"></i>
+              </span>
+              <span class="edu-pill">Expected 2028</span>
+            </div>
             <h3>SRM Institute of Science and Technology</h3>
-            <span class="edu-pill">Expected 2028</span>
             <p class="degree">B.Tech in Computer Science and Engineering</p>
-            <p>Specialization: Big Data Analytics</p>
-            <span class="edu-pill highlight">CGPA: 8.98</span>
+            <p class="edu-spec">Specialization: Big Data Analytics</p>
+            <div class="edu-card-footer">
+              <span class="edu-pill highlight">CGPA: 8.98</span>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="edu-dot dot-2"></div>
-        <div class="edu-item left tilt-card" data-tilt data-tilt-axis="y">
+        <article class="edu-item left tilt-card" data-tilt data-tilt-max="4" data-tilt-max-glare="0.14">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <span class="edu-connector" aria-hidden="true"></span>
           <div class="edu-card">
+            <div class="edu-card-header">
+              <span class="edu-icon" aria-hidden="true">
+                <i class="bx bx-book-open"></i>
+              </span>
+              <span class="edu-pill">2023 - 2024</span>
+            </div>
             <h3>Manav Rachna International School</h3>
-            <span class="edu-pill">2023 - 2024</span>
             <p class="degree">CBSE - Class 12</p>
-            <span class="edu-pill highlight">Percentage: 68%</span>
+            <div class="edu-card-footer">
+              <span class="edu-pill highlight">Percentage: 68%</span>
+            </div>
           </div>
-        </div>
+        </article>
 
-        <div class="edu-dot dot-3"></div>
-        <div class="edu-item right tilt-card" data-tilt data-tilt-axis="y">
+        <article class="edu-item right tilt-card" data-tilt data-tilt-max="4" data-tilt-max-glare="0.14">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <span class="edu-connector" aria-hidden="true"></span>
           <div class="edu-card">
+            <div class="edu-card-header">
+              <span class="edu-icon" aria-hidden="true">
+                <i class="bx bx-award"></i>
+              </span>
+              <span class="edu-pill">2020 - 2021</span>
+            </div>
             <h3>St Andrews Scots Sr Sec School</h3>
-            <span class="edu-pill">2020 - 2021</span>
             <p class="degree">CBSE - Class 10</p>
-            <span class="edu-pill highlight">Percentage: 86%</span>
+            <div class="edu-card-footer">
+              <span class="edu-pill highlight">Percentage: 86%</span>
+            </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
