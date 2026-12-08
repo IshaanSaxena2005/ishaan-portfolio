@@ -27,13 +27,14 @@ const revealCallback = (entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('active');
+            observer.unobserve(entry.target);
         }
     });
 };
 
 const revealOptions = {
-    threshold: 0.15,
-    rootMargin: "0px 0px -50px 0px"
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px"
 };
 
 const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
@@ -41,6 +42,64 @@ const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
 revealElements.forEach(el => {
     revealObserver.observe(el);
 });
+
+// Split selected headings into word spans for staggered word-by-word reveal
+(function initSplitHeadings() {
+    const selectors = [
+        '.home-content h1',
+        '.about-text h2',
+        '.projects .sub-title',
+        '.education .sub-title'
+    ];
+    let globalCheck = document.querySelectorAll(selectors.join(','));
+    if (!globalCheck.length) return;
+
+    globalCheck.forEach((heading) => {
+        if (heading.dataset.splitReady === 'true') return;
+        heading.dataset.splitReady = 'true';
+        heading.classList.add('has-split-text');
+
+        let wordIndex = 0;
+        const nodes = Array.from(heading.childNodes);
+        const frag = document.createDocumentFragment();
+
+        nodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                const parts = node.textContent.split(/(\s+)/);
+                parts.forEach((part) => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(part));
+                    } else {
+                        const outer = document.createElement('span');
+                        outer.className = 'split-word';
+                        const inner = document.createElement('span');
+                        inner.className = 'split-word-inner';
+                        inner.style.setProperty('--word-i', wordIndex++);
+                        inner.textContent = part;
+                        outer.appendChild(inner);
+                        frag.appendChild(outer);
+                    }
+                });
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+                const text = node.textContent.trim();
+                if (!text) return;
+                const outer = document.createElement('span');
+                outer.className = 'split-word';
+                const inner = document.createElement('span');
+                inner.className = 'split-word-inner';
+                inner.style.setProperty('--word-i', wordIndex++);
+                const clone = node.cloneNode(true);
+                inner.appendChild(clone);
+                outer.appendChild(inner);
+                frag.appendChild(outer);
+            }
+        });
+
+        heading.textContent = '';
+        heading.appendChild(frag);
+    });
+})();
 
 // Active Navigation Link Update on Scroll
 const sections = document.querySelectorAll('section');
