@@ -113,6 +113,7 @@ body {
 .content-wrapper {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
 }
 
 /* Cursor Glow - Disabled for monochrome redesign */
