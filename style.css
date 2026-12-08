@@ -3083,19 +3083,11 @@ body {
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       inset 0 -1px 0 rgba(0, 0, 0, 0.6);
   }
-  .certifications .cert-card.is-tilting::after {
-    opacity: 1;
-  }
+  /* Certification cards deliberately carry no surface sheen: the lift and
+     border glow are enough, and a centred highlight reads as a stray blob
+     sitting in the middle of the card. */
   .certifications .cert-card::after {
-    /* A fixed, centred sheen rather than a cursor-tracking one: the
-       certification hover never reads the pointer position, so the only
-       thing that moves when you hover is the card itself. */
-    background: radial-gradient(
-      240px circle at 50% 50%,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(192, 132, 252, 0.18) 32%,
-      rgba(168, 85, 247, 0) 70%
-    );
+    display: none;
   }
 }
 
