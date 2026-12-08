@@ -149,14 +149,15 @@ body {
    its from-pose. Opacity/blur stay inherited from the base rules; only the
    transform pose differs. Subtle by design: ≤16deg tilt, ≤70px travel.
    --------------------------------------------------------------------- */
-/* Education — a card laid down flat: folds forward from above, top-anchored,
-   reading like each degree record being placed onto a desk. */
+/* Education — section stays flat so its timeline spine, nodes, and cards
+   can choreograph their own sequential entrance below. */
 .education.reveal {
-  transform: perspective(1100px) rotateX(-13deg) translateY(-46px) scale(0.97);
-  transform-origin: 50% -20%;
+  transform: none;
+  filter: none;
 }
 .education.reveal.active {
-  transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1);
+  transform: none;
+  filter: none;
 }
 /* Experience — timeline arrives along its own axis: slides up from the left
    with a slight turn, like the rail itself scrolling in, opposite in feel to
@@ -179,10 +180,8 @@ body {
   transform: perspective(950px) rotateX(0deg) translateY(0) scale(1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .education.reveal,
   .experience.reveal,
   .contact.reveal,
-  .education.reveal.active,
   .experience.reveal.active,
   .contact.reveal.active {
     transform: none !important;
@@ -1829,6 +1828,102 @@ body {
   border-color: rgba(168, 85, 247, 0.28);
   color: #D8B4FE;
   font-weight: 600;
+}
+
+/* Distinct Education Timeline Entrance Animation */
+.edu-timeline::before {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.education.reveal.active .edu-timeline::before {
+  transform: translateX(-50%) scaleY(1);
+}
+
+.edu-dot {
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.edu-item.right .edu-dot {
+  transform: translateX(-50%) scale(0.4);
+}
+.edu-item.left .edu-dot {
+  transform: translateX(50%) scale(0.4);
+}
+.education.reveal.active .edu-item.right .edu-dot {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.education.reveal.active .edu-item.left .edu-dot {
+  opacity: 1;
+  transform: translateX(50%) scale(1);
+}
+
+.edu-connector {
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.edu-item.right .edu-connector {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.edu-item.left .edu-connector {
+  transform-origin: right center;
+  transform: scaleX(0);
+}
+.education.reveal.active .edu-connector {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.edu-item.right .edu-card {
+  opacity: 0;
+  transform: translateX(26px) scale(0.97);
+}
+.edu-item.left .edu-card {
+  opacity: 0;
+  transform: translateX(-26px) scale(0.97);
+}
+.education.reveal.active .edu-card {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.education.reveal.active .edu-item:nth-child(1) .edu-dot { transition-delay: 0.16s; }
+.education.reveal.active .edu-item:nth-child(1) .edu-connector { transition-delay: 0.22s; }
+.education.reveal.active .edu-item:nth-child(1) .edu-card { transition-delay: 0.20s; }
+
+.education.reveal.active .edu-item:nth-child(2) .edu-dot { transition-delay: 0.32s; }
+.education.reveal.active .edu-item:nth-child(2) .edu-connector { transition-delay: 0.38s; }
+.education.reveal.active .edu-item:nth-child(2) .edu-card { transition-delay: 0.36s; }
+
+.education.reveal.active .edu-item:nth-child(3) .edu-dot { transition-delay: 0.48s; }
+.education.reveal.active .edu-item:nth-child(3) .edu-connector { transition-delay: 0.54s; }
+.education.reveal.active .edu-item:nth-child(3) .edu-card { transition-delay: 0.52s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-timeline::before {
+    transform: translateX(-50%) scaleY(1) !important;
+    transition: none !important;
+  }
+  .edu-dot,
+  .edu-connector,
+  .edu-card {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .edu-item.right .edu-dot {
+    transform: translateX(-50%) scale(1) !important;
+  }
+  .edu-item.left .edu-dot {
+    transform: translateX(50%) scale(1) !important;
+  }
+  .edu-connector,
+  .edu-card {
+    transform: none !important;
+  }
 }
 
 /* Contact Section - Monochrome */
