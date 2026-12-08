@@ -10,7 +10,7 @@ function startTyped() {
     loop: true
   });
 }
-setTimeout(startTyped, 750);
+setTimeout(startTyped, 450);
 
 // Cursor Glow Effect
 const cursorGlow = document.querySelector('.cursor-glow');
