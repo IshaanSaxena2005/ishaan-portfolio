@@ -43,61 +43,235 @@ revealElements.forEach(el => {
     revealObserver.observe(el);
 });
 
-// Split selected headings into word spans for staggered word-by-word reveal
-(function initSplitHeadings() {
+// Section Heading Animations — two-beat reveal + left-to-right line + crackling purple sparkler
+(function initHeadingAnimations() {
     const selectors = [
-        '.home-content h1',
         '.about-text h2',
+        '.skills-section .sub-title',
         '.projects .sub-title',
-        '.education .sub-title'
+        '.experience .sub-title',
+        '.certifications .sub-title',
+        '.education .sub-title',
+        '.contact-text .sub-title'
     ];
-    let globalCheck = document.querySelectorAll(selectors.join(','));
-    if (!globalCheck.length) return;
+    const headings = document.querySelectorAll(selectors.join(','));
+    if (!headings.length) return;
 
-    globalCheck.forEach((heading) => {
-        if (heading.dataset.splitReady === 'true') return;
-        heading.dataset.splitReady = 'true';
-        heading.classList.add('has-split-text');
+    const reduceMotion =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
 
-        let wordIndex = 0;
-        const nodes = Array.from(heading.childNodes);
-        const frag = document.createDocumentFragment();
+    function createSparkler(canvas) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
 
-        nodes.forEach((node) => {
-            if (node.nodeType === Node.TEXT_NODE) {
-                const parts = node.textContent.split(/(\s+)/);
-                parts.forEach((part) => {
-                    if (!part) return;
-                    if (/^\s+$/.test(part)) {
-                        frag.appendChild(document.createTextNode(part));
-                    } else {
-                        const outer = document.createElement('span');
-                        outer.className = 'split-word';
-                        const inner = document.createElement('span');
-                        inner.className = 'split-word-inner';
-                        inner.style.setProperty('--word-i', wordIndex++);
-                        inner.textContent = part;
-                        outer.appendChild(inner);
-                        frag.appendChild(outer);
-                    }
-                });
-            } else if (node.nodeType === Node.ELEMENT_NODE) {
-                const text = node.textContent.trim();
-                if (!text) return;
-                const outer = document.createElement('span');
-                outer.className = 'split-word';
-                const inner = document.createElement('span');
-                inner.className = 'split-word-inner';
-                inner.style.setProperty('--word-i', wordIndex++);
-                const clone = node.cloneNode(true);
-                inner.appendChild(clone);
-                outer.appendChild(inner);
-                frag.appendChild(outer);
+        const W = 68;
+        const H = 54;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.scale(dpr, dpr);
+
+        const cx = W / 2;
+        const cy = H / 2;
+        const sparks = [];
+        const colors = ['#ffffff', '#f3e8ff', '#d8b4fe', '#a855f7'];
+        let rafId = null;
+        let running = false;
+        let tickCount = 0;
+
+        function spawnSpark() {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 0.55 + Math.random() * 1.45;
+            sparks.push({
+                x: cx + (Math.random() - 0.5) * 2,
+                y: cy + (Math.random() - 0.5) * 2,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                life: 0,
+                maxLife: 14 + Math.random() * 18,
+                len: 2.5 + Math.random() * 4.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                width: 0.7 + Math.random() * 0.9
+            });
+        }
+
+        function drawCrackle() {
+            const angle = Math.random() * Math.PI * 2;
+            const r1 = 4 + Math.random() * 4;
+            const r2 = r1 + 4 + Math.random() * 6;
+            const jitter = (Math.random() - 0.5) * 0.5;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(
+                cx + Math.cos(angle + jitter) * r1,
+                cy + Math.sin(angle + jitter) * r1
+            );
+            ctx.lineTo(
+                cx + Math.cos(angle - jitter * 0.6) * r2,
+                cy + Math.sin(angle - jitter * 0.6) * r2
+            );
+            ctx.strokeStyle = 'rgba(243, 232, 255, 0.72)';
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+        }
+
+        function frame() {
+            if (!running) {
+                rafId = null;
+                return;
             }
-        });
+            if (document.hidden) {
+                rafId = requestAnimationFrame(frame);
+                return;
+            }
 
-        heading.textContent = '';
-        heading.appendChild(frag);
+            ctx.clearRect(0, 0, W, H);
+            tickCount++;
+
+            // Gentle pulsing core at the line endpoint
+            const pulse = 0.85 + Math.sin(tickCount * 0.14) * 0.15;
+            const grad = ctx.createRadialGradient(cx, cy, 0.5, cx, cy, 13 * pulse);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+            grad.addColorStop(0.28, 'rgba(233, 213, 255, 0.85)');
+            grad.addColorStop(0.58, 'rgba(168, 85, 247, 0.42)');
+            grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 13 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (sparks.length < 22 && Math.random() < 0.72) {
+                spawnSpark();
+            }
+            if (Math.random() < 0.22) {
+                drawCrackle();
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.life++;
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vx *= 0.95;
+                s.vy *= 0.95;
+
+                const alpha = Math.max(0, 1 - s.life / s.maxLife);
+                if (alpha <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+
+                const mag = Math.hypot(s.vx, s.vy) || 1;
+                const nx = s.vx / mag;
+                const ny = s.vy / mag;
+
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - nx * s.len, s.y - ny * s.len);
+                ctx.strokeStyle = s.color;
+                ctx.lineWidth = s.width;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+
+            rafId = requestAnimationFrame(frame);
+        }
+
+        return {
+            start() {
+                if (running) return;
+                running = true;
+                if (!rafId) rafId = requestAnimationFrame(frame);
+            },
+            stop() {
+                running = false;
+            }
+        };
+    }
+
+    const sparklers = new Map();
+
+    headings.forEach((heading) => {
+        heading.classList.add('heading-anim-init', 'has-spark-line');
+
+        const wrap = document.createElement('span');
+        wrap.className = 'heading-spark-wrap';
+        wrap.setAttribute('aria-hidden', 'true');
+
+        const bar = document.createElement('span');
+        bar.className = 'heading-spark-bar';
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'heading-spark-canvas';
+
+        wrap.appendChild(bar);
+        wrap.appendChild(canvas);
+        heading.appendChild(wrap);
+
+        const controller = createSparkler(canvas);
+        if (controller) sparklers.set(heading, controller);
+    });
+
+    const headingObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                const heading = entry.target;
+                const sparkler = sparklers.get(heading);
+
+                if (entry.isIntersecting) {
+                    if (!heading.classList.contains('heading-visible')) {
+                        heading.classList.add('heading-visible');
+                        setTimeout(() => {
+                            if (sparkler) sparkler.start();
+                        }, 520);
+                    } else if (sparkler) {
+                        sparkler.start();
+                    }
+                } else if (sparkler) {
+                    sparkler.stop();
+                }
+            });
+        },
+        { threshold: 0.25, rootMargin: '0px 0px -10% 0px' }
+    );
+
+    // Wait one frame so the initial hidden state paints before observing
+    requestAnimationFrame(() => {
+        headings.forEach((heading) => headingObserver.observe(heading));
+    });
+})();
+
+// Experience Cards — sequential per-card IntersectionObserver reveal
+(function initExperienceReveal() {
+    const items = document.querySelectorAll('.experience .timeline-item');
+    if (!items.length) return;
+
+    const reduceMotion =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    items.forEach((item) => item.classList.add('exp-anim-init'));
+
+    const expObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('exp-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    requestAnimationFrame(() => {
+        items.forEach((item) => expObserver.observe(item));
     });
 })();
 
@@ -212,7 +386,9 @@ window.addEventListener('scroll', () => {
     }
 
     function onMove(e) {
-      if (!active || !rect || !rect.width) return;
+      if (!active || e.pointerType === 'touch') return;
+      rect = card.getBoundingClientRect();
+      if (!rect || !rect.width || !rect.height) return;
 
       const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
       const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
@@ -220,8 +396,8 @@ window.addEventListener('scroll', () => {
       card.style.setProperty('--mx', (px * 100).toFixed(2) + '%');
       card.style.setProperty('--my', (py * 100).toFixed(2) + '%');
 
-      const dx = (px - 0.5) * 2;  // -1 .. 1
-      const dy = (py - 0.5) * 2;
+      const dx = (px - 0.5) * 2;  // -1 (left) .. +1 (right)
+      const dy = (py - 0.5) * 2;  // -1 (top)  .. +1 (bottom)
 
       targetY = rotateXOnly ? 0 : dx * maxTilt;
       targetX = rotateYOnly ? 0 : -dy * maxTilt;
@@ -239,6 +415,7 @@ window.addEventListener('scroll', () => {
     card.addEventListener('pointerenter', onEnter, { passive: true });
     card.addEventListener('pointermove', onMove, { passive: true });
     card.addEventListener('pointerleave', onLeave, { passive: true });
+    card.addEventListener('pointercancel', onLeave, { passive: true });
   });
 })();
 

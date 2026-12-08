@@ -157,29 +157,9 @@ body {
   filter: none;
 }
 
-/* Split-text word wrappers (populated by initSplitHeadings in script.js) */
-.split-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.split-word-inner {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(105%);
-  transition:
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(0.04s + var(--word-i, 0) * 0.09s),
-    opacity 0.55s ease calc(0.04s + var(--word-i, 0) * 0.09s);
-}
-.reveal.active .split-word-inner,
-.home .split-word-inner {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Shared purple gradient underline draw for section headings */
+/* Unified Section Heading Animations (all 7 main section headings)
+   Headings stay visible by default if JS fails; JS adds .heading-anim-init
+   before observing and .heading-visible once comfortably in the viewport. */
 .about-text h2,
 .skills-section .sub-title,
 .projects .sub-title,
@@ -189,6 +169,62 @@ body {
 .contact-text .sub-title {
   position: relative;
 }
+
+.about-text h2.heading-anim-init,
+.skills-section .sub-title.heading-anim-init,
+.projects .sub-title.heading-anim-init,
+.experience .sub-title.heading-anim-init,
+.certifications .sub-title.heading-anim-init,
+.education .sub-title.heading-anim-init,
+.contact-text .sub-title.heading-anim-init {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-text h2.heading-anim-init.heading-visible,
+.skills-section .sub-title.heading-anim-init.heading-visible,
+.projects .sub-title.heading-anim-init.heading-visible,
+.experience .sub-title.heading-anim-init.heading-visible,
+.certifications .sub-title.heading-anim-init.heading-visible,
+.education .sub-title.heading-anim-init.heading-visible,
+.contact-text .sub-title.heading-anim-init.heading-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered purple accent word inside each heading */
+.about-text h2.heading-anim-init > span:not(.heading-spark-wrap),
+.skills-section .sub-title.heading-anim-init > span:not(.heading-spark-wrap),
+.projects .sub-title.heading-anim-init > span:not(.heading-spark-wrap),
+.experience .sub-title.heading-anim-init > span:not(.heading-spark-wrap),
+.certifications .sub-title.heading-anim-init > span:not(.heading-spark-wrap),
+.education .sub-title.heading-anim-init > span:not(.heading-spark-wrap),
+.contact-text .sub-title.heading-anim-init > span:not(.heading-spark-wrap) {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+    text-shadow 0.7s ease 0.18s;
+}
+
+.about-text h2.heading-anim-init.heading-visible > span:not(.heading-spark-wrap),
+.skills-section .sub-title.heading-anim-init.heading-visible > span:not(.heading-spark-wrap),
+.projects .sub-title.heading-anim-init.heading-visible > span:not(.heading-spark-wrap),
+.experience .sub-title.heading-anim-init.heading-visible > span:not(.heading-spark-wrap),
+.certifications .sub-title.heading-anim-init.heading-visible > span:not(.heading-spark-wrap),
+.education .sub-title.heading-anim-init.heading-visible > span:not(.heading-spark-wrap),
+.contact-text .sub-title.heading-anim-init.heading-visible > span:not(.heading-spark-wrap) {
+  opacity: 1;
+  transform: translateY(0);
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+}
+
+/* Thin purple gradient underline expanding from center + live sparkler shimmer */
 .about-text h2::after,
 .skills-section .sub-title::after,
 .projects .sub-title::after,
@@ -198,15 +234,27 @@ body {
 .contact-text .sub-title::after {
   content: '';
   display: block;
-  width: 68px;
-  height: 3px;
+  width: 84px;
+  height: 2.5px;
   margin-top: 12px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #7e22ce 0%, #a855f7 55%, #c084fc 100%);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+  background: linear-gradient(
+    90deg,
+    rgba(126, 34, 206, 0.3) 0%,
+    #9333ea 24%,
+    #e9d5ff 46%,
+    #ffffff 50%,
+    #e9d5ff 54%,
+    #a855f7 76%,
+    rgba(126, 34, 206, 0.3) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 180% 0;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.32);
+  transform-origin: center;
+  transform: scaleX(1);
 }
+
 .skills-section .sub-title::after,
 .projects .sub-title::after,
 .experience .sub-title::after,
@@ -215,70 +263,118 @@ body {
 .contact-text .sub-title::after {
   margin-left: auto;
   margin-right: auto;
-  transform-origin: center;
 }
-.reveal.active h2::after,
-.reveal.active .sub-title::after {
+
+.heading-anim-init::after {
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.24s,
+    opacity 0.45s ease 0.24s;
+}
+
+.heading-anim-init.heading-visible::after {
+  opacity: 1;
   transform: scaleX(1);
 }
 
-/* Masked text reveal (Skills & Certifications headings) */
-.skills-section.reveal .sub-title,
-.certifications.reveal .sub-title {
-  opacity: 0;
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(14px);
-  transition:
-    clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
-    opacity 0.5s ease 0.04s;
-}
-.skills-section.reveal.active .sub-title,
-.certifications.reveal.active .sub-title {
-  opacity: 1;
-  clip-path: inset(0 0 0% 0);
-  transform: translateY(0);
+/* Hide static ::after when JS mounts the live sparkler line */
+.has-spark-line::after {
+  display: none !important;
 }
 
-/* Blur-to-focus reveal (Experience & Contact headings) */
-.experience.reveal .sub-title,
-.contact.reveal .sub-title {
-  opacity: 0;
-  filter: blur(10px);
-  transform: translateY(10px);
-  transition:
-    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
-    opacity 0.65s ease 0.04s,
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+.heading-spark-wrap {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 2.5px;
+  margin-top: 12px;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: none;
 }
-.experience.reveal.active .sub-title,
-.contact.reveal.active .sub-title {
+
+.about-text h2 .heading-spark-wrap {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.heading-spark-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(126, 34, 206, 0.35) 0%, #9333ea 35%, #c084fc 82%, #ffffff 100%);
+  box-shadow:
+    0 0 8px rgba(168, 85, 247, 0.5),
+    0 0 16px rgba(168, 85, 247, 0.25);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+    opacity 0.35s ease 0.22s;
+}
+
+.heading-visible .heading-spark-bar {
+  transform: scaleX(1);
   opacity: 1;
-  filter: blur(0);
-  transform: translateY(0);
+}
+
+.heading-spark-canvas {
+  position: absolute;
+  right: -34px;
+  top: 50%;
+  width: 68px;
+  height: 54px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.62s;
+}
+
+.heading-visible .heading-spark-canvas {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .about-text h2::after,
+  .about-text h2 .heading-spark-wrap {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .split-word-inner,
-  .skills-section.reveal .sub-title,
-  .certifications.reveal .sub-title,
-  .experience.reveal .sub-title,
-  .contact.reveal .sub-title {
+  .about-text h2.heading-anim-init,
+  .skills-section .sub-title.heading-anim-init,
+  .projects .sub-title.heading-anim-init,
+  .experience .sub-title.heading-anim-init,
+  .certifications .sub-title.heading-anim-init,
+  .education .sub-title.heading-anim-init,
+  .contact-text .sub-title.heading-anim-init,
+  .about-text h2.heading-anim-init > span,
+  .skills-section .sub-title.heading-anim-init > span,
+  .projects .sub-title.heading-anim-init > span,
+  .experience .sub-title.heading-anim-init > span,
+  .certifications .sub-title.heading-anim-init > span,
+  .education .sub-title.heading-anim-init > span,
+  .contact-text .sub-title.heading-anim-init > span {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
     transition: none !important;
+    text-shadow: none !important;
   }
-  .about-text h2::after,
-  .skills-section .sub-title::after,
-  .projects .sub-title::after,
-  .experience .sub-title::after,
-  .certifications .sub-title::after,
-  .education .sub-title::after,
-  .contact-text .sub-title::after {
+  .heading-anim-init::after,
+  .heading-anim-init.heading-visible::after,
+  .heading-spark-bar {
+    opacity: 1 !important;
     transform: scaleX(1) !important;
     transition: none !important;
+    animation: none !important;
+  }
+  .heading-spark-canvas {
+    display: none !important;
   }
 }
 
@@ -1404,11 +1500,6 @@ body {
   border: 1px solid var(--border-color) !important;
   backdrop-filter: none !important;
 }
-.timeline-item {
-  background: var(--bg-elevated) !important;
-  border: 1px solid var(--border-color) !important;
-  backdrop-filter: none !important;
-}
 
 /* Premium Projects Section - Monochrome */
 .projects {
@@ -1722,6 +1813,7 @@ body {
 /* Experience Section - Monochrome */
 .experience {
   padding: 120px 8%;
+  overflow-x: clip;
 }
 .timeline {
   position: relative;
@@ -1733,50 +1825,128 @@ body {
 }
 .exp-svg-line {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 35px;
   left: 19px;
   width: 2px;
-  height: 100%;
+  height: calc(100% - 35px);
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.55));
 }
 .exp-svg-path {
-  stroke: rgba(168, 85, 247, 0.45);
+  stroke: rgba(168, 85, 247, 0.72);
   stroke-width: 4;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  transition: stroke-dashoffset 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 .experience.reveal.active .exp-svg-path {
   stroke-dashoffset: 0;
 }
+
+/* Smooth glowing pulse travelling down the visible timeline rail */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 35px;
+  left: 19px;
+  width: 2px;
+  height: 54px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(192, 132, 252, 0.85), #ffffff, rgba(168, 85, 247, 0.85), transparent);
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.75);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.experience.reveal.active .timeline::before {
+  animation: expLinePulse 3.2s ease-in-out 1.2s infinite;
+}
+@keyframes expLinePulse {
+  0% {
+    top: 35px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    top: calc(100% - 54px);
+    opacity: 0;
+  }
+}
+
 .timeline-item {
   position: relative;
   padding: 30px;
   padding-left: 60px;
   margin-bottom: 40px;
-}
-.experience.reveal .timeline-item {
-  opacity: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   transition:
-    opacity 0.65s ease,
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.45s ease,
-    box-shadow 0.5s var(--surface-ease);
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    transform 0.3s ease;
 }
-.experience.reveal .timeline-item:nth-of-type(1) {
-  transform: translateX(28px);
+
+.timeline-item.exp-anim-init {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
 }
-.experience.reveal .timeline-item:nth-of-type(2) {
-  transform: translateX(-28px);
+.timeline-item.exp-anim-init:nth-of-type(1) {
+  transform: translateX(-44px) translateY(14px);
 }
-.experience.reveal.active .timeline-item {
+.timeline-item.exp-anim-init:nth-of-type(2) {
+  transform: translateX(44px) translateY(14px);
+}
+.timeline-item.exp-anim-init.exp-visible {
   opacity: 1;
-  transform: translateX(0);
+  filter: blur(0);
+  transform: translateX(0) translateY(0);
 }
-.experience.reveal.active .timeline-item:nth-of-type(1) { transition-delay: 0.30s; }
-.experience.reveal.active .timeline-item:nth-of-type(2) { transition-delay: 0.46s; }
+
+/* Subtle inner content cascade on card entrance */
+.timeline-item.exp-anim-init .timeline-date,
+.timeline-item.exp-anim-init .timeline-content h3,
+.timeline-item.exp-anim-init .subheading,
+.timeline-item.exp-anim-init .timeline-highlights,
+.timeline-item.exp-anim-init .tech-pills {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.timeline-item.exp-anim-init.exp-visible .timeline-date { opacity: 1; transform: translateY(0); transition-delay: 0.10s; }
+.timeline-item.exp-anim-init.exp-visible .timeline-content h3 { opacity: 1; transform: translateY(0); transition-delay: 0.16s; }
+.timeline-item.exp-anim-init.exp-visible .subheading { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
+.timeline-item.exp-anim-init.exp-visible .timeline-highlights { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
+.timeline-item.exp-anim-init.exp-visible .tech-pills { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .timeline-item:hover,
+  .timeline-item.exp-anim-init.exp-visible:hover {
+    transform: translateY(-4px);
+    border-color: rgba(168, 85, 247, 0.45);
+    box-shadow:
+      0 14px 32px -12px rgba(0, 0, 0, 0.72),
+      0 0 22px -8px rgba(168, 85, 247, 0.28);
+    transition-delay: 0s;
+    transition-duration: 0.3s;
+  }
+}
 
 .timeline-dot {
   position: absolute;
@@ -1786,33 +1956,42 @@ body {
   top: 35px;
   background: var(--accent-purple);
   border-radius: 50%;
-  box-shadow: none;
-  z-index: 1;
+  z-index: 3;
 }
-.experience.reveal .timeline-dot {
+.timeline-item.exp-anim-init .timeline-dot {
   opacity: 0;
   transform: scale(0.25);
   transition:
-    opacity 0.4s ease,
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s ease 0.08s,
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
 }
-.experience.reveal.active .timeline-dot {
+.timeline-item.exp-anim-init.exp-visible .timeline-dot {
   opacity: 1;
   transform: scale(1);
 }
-.experience.reveal.active .timeline-item:nth-of-type(1) .timeline-dot { transition-delay: 0.26s; }
-.experience.reveal.active .timeline-item:nth-of-type(2) .timeline-dot { transition-delay: 0.42s; }
 
 @media (prefers-reduced-motion: reduce) {
   .exp-svg-path {
     stroke-dashoffset: 0 !important;
     transition: none !important;
   }
-  .experience.reveal .timeline-item,
-  .experience.reveal.active .timeline-item,
-  .experience.reveal .timeline-dot,
-  .experience.reveal.active .timeline-dot {
+  .timeline::before {
+    display: none !important;
+    animation: none !important;
+  }
+  .timeline-item.exp-anim-init,
+  .timeline-item.exp-anim-init.exp-visible,
+  .timeline-item:hover,
+  .timeline-item.exp-anim-init.exp-visible:hover,
+  .timeline-item.exp-anim-init .timeline-date,
+  .timeline-item.exp-anim-init .timeline-content h3,
+  .timeline-item.exp-anim-init .subheading,
+  .timeline-item.exp-anim-init .timeline-highlights,
+  .timeline-item.exp-anim-init .tech-pills,
+  .timeline-item.exp-anim-init .timeline-dot,
+  .timeline-item.exp-anim-init.exp-visible .timeline-dot {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
     transition: none !important;
   }
@@ -2768,12 +2947,6 @@ body {
 /* Project cards carry no resting translateZ: their depth comes entirely
    from the image-only hover in 5b, and the copy never gets a 3D transform
    at all so its text stays pixel-identical at rest and on hover. */
-.timeline-item > .timeline-content {
-  transform: translateZ(30px);
-}
-.timeline-item > .timeline-dot {
-  transform: translateZ(40px);
-}
 .edu-card > .edu-card-header {
   transform: translateZ(26px);
 }
@@ -2790,8 +2963,7 @@ body {
    absent here: their layers are timed with the rest of their own gesture in
    section 5, in one place. */
 .skill-card > .card-header,
-.cert-card > .cert-header,
-.timeline-item > .timeline-content {
+.cert-card > .cert-header {
   transition: transform 0.5s var(--surface-ease);
 }
 
