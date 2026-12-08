@@ -6,7 +6,7 @@
     <title>Portfolio</title>
     <!-- ?v= cache-buster: guarantees browsers and GitHub Pages' CDN fetch the
          current stylesheet instead of a stale cached copy. -->
-    <link rel="stylesheet" href="style.css?v=20261208a" />
+    <link rel="stylesheet" href="style.css?v=20261208b" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -165,6 +165,16 @@
 
     <!-- NEW PREMIUM SKILLS SECTION -->
     <section class="skills-section reveal" id="skills">
+      <svg class="skills-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+        <defs>
+          <linearGradient id="skillRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7e22ce" />
+            <stop offset="35%" stop-color="#9333ea" />
+            <stop offset="70%" stop-color="#a855f7" />
+            <stop offset="100%" stop-color="#c084fc" />
+          </linearGradient>
+        </defs>
+      </svg>
       <h1 class="sub-title">My <span>Skills</span></h1>
       <div class="skills-container">
         <!-- Card 1: Programming -->
@@ -268,6 +278,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-1" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 90">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">90%</div>
               <div class="text">Creativity</div>
@@ -276,6 +289,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-2" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 70">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">70%</div>
               <div class="text">Communication</div>
@@ -284,6 +300,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-3" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 80">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">80%</div>
               <div class="text">Problem Solving</div>
@@ -292,6 +311,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-4" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 95">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">95%</div>
               <div class="text">Teamwork</div>
@@ -310,6 +332,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-5" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 85">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">85%</div>
               <div class="text">Adaptability</div>
@@ -318,6 +343,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-6" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 80">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">80%</div>
               <div class="text">Time Management</div>
@@ -326,6 +354,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-7" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 75">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">75%</div>
               <div class="text">Leadership</div>
@@ -334,6 +365,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-8" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 85">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">85%</div>
               <div class="text">Decision Making</div>
@@ -352,6 +386,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-9" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 90">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">90%</div>
               <div class="text">Analytical Thinking</div>
@@ -360,6 +397,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-10" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 85">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">85%</div>
               <div class="text">Critical Thinking</div>
@@ -368,6 +408,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-11" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 90">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">90%</div>
               <div class="text">Attention to Detail</div>
@@ -376,6 +419,9 @@
               <svg viewBox="0 0 200 200">
                 <circle class="progress-bar-circle" cx="100" cy="100" r="80"></circle>
                 <circle class="path path-12" cx="100" cy="100" r="80"></circle>
+                <g class="ring-endpoint-rotator" style="--pct: 85">
+                  <circle class="ring-endpoint-dot" cx="180" cy="100" r="5.5"></circle>
+                </g>
               </svg>
               <div class="percentage">85%</div>
               <div class="text">Research Skills</div>
