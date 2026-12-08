@@ -1639,15 +1639,16 @@ body {
   border-color: var(--accent-purple);
 }
 
-/* Education Section - Monochrome */
+/* Education Section - Monochrome Timeline */
 .education {
   padding: 120px 8%;
   position: relative;
 }
 .edu-timeline {
   position: relative;
-  max-width: 1000px;
-  margin: auto;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 0;
 }
 .edu-timeline::before {
   content: "";
@@ -1656,26 +1657,67 @@ body {
   left: 50%;
   width: 2px;
   height: 100%;
-  background: var(--border-color);
-  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(168, 85, 247, 0.75) 0%,
+    rgba(168, 85, 247, 0.32) 55%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
 }
 .edu-item {
   width: 50%;
-  padding: 20px 40px;
+  padding: 0 44px;
   position: relative;
-  margin-bottom: 40px;
+  margin-bottom: 44px;
+}
+.edu-item:last-child {
+  margin-bottom: 0;
 }
 .edu-item.left {
   left: 0;
-  text-align: right;
   display: flex;
   justify-content: flex-end;
 }
 .edu-item.right {
   left: 50%;
-  text-align: left;
   display: flex;
   justify-content: flex-start;
+}
+.edu-dot {
+  position: absolute;
+  top: 34px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-purple);
+  border: 2px solid #0b0b10;
+  z-index: 3;
+}
+.edu-item.right .edu-dot {
+  left: 0;
+  transform: translateX(-50%);
+}
+.edu-item.left .edu-dot {
+  right: 0;
+  transform: translateX(50%);
+}
+.edu-connector {
+  position: absolute;
+  top: 40px;
+  width: 36px;
+  height: 2px;
+  z-index: 1;
+  pointer-events: none;
+}
+.edu-item.right .edu-connector {
+  left: 7px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.65), rgba(168, 85, 247, 0.1));
+}
+.edu-item.left .edu-connector {
+  right: 7px;
+  background: linear-gradient(270deg, rgba(168, 85, 247, 0.65), rgba(168, 85, 247, 0.1));
 }
 .edu-card {
   padding: 30px;
