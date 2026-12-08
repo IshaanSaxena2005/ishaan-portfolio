@@ -293,7 +293,27 @@ body {
   border-color: rgba(168, 85, 247, 0.3);
 }
 
-/* Navigation Bar */
+/* Navigation Bar — Slide Down + Staggered Reveal */
+@keyframes headerSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes navLinkReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .header {
   position: fixed;
   top: 0;
@@ -310,6 +330,7 @@ body {
   z-index: 1000;
   padding: 0 60px;
   border-bottom: 1px solid var(--border-color);
+  animation: headerSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .logo {
   font-size: 28px;
@@ -318,8 +339,7 @@ body {
   text-decoration: none;
   cursor: default;
   letter-spacing: -0.5px;
-  opacity: 0;
-  animation: slideRight 1s ease forwards;
+  animation: slideRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 .navbar a {
   display: inline-block;
@@ -328,11 +348,16 @@ body {
   font-weight: 500;
   font-size: 15px;
   text-decoration: none;
-  transition: 0.3s ease;
+  transition: color 0.3s ease;
   letter-spacing: 0.3px;
-  opacity: 0;
-  animation: slideTop 0.5s ease forwards;
-  animation-delay: calc(0.2s * var(--i));
+  animation: navLinkReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(0.16s + 0.085s * var(--i)) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 .navbar a:hover, .navbar a.active {
   color: var(--accent-purple);
