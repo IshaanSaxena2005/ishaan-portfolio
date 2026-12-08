@@ -565,9 +565,12 @@ body {
 }
 .about-text p {
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.82;
   color: var(--text-secondary);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+}
+.about-text p:last-of-type {
+  margin-bottom: 26px;
 }
 /* About Resume Button — matches about.png: flat #A855F7 pill, bold near-black
    label, generous horizontal padding, no outline (the reference button has no
@@ -643,6 +646,56 @@ body {
     0 22px 46px -18px rgba(0, 0, 0, 0.8),
     0 0 28px -10px rgba(168, 85, 247, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle per-card corner purple glow over charcoal/black base */
+.about-stat-card.tilt-card:nth-child(1)::before {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    var(--card-bg);
+}
+.about-stat-card.tilt-card:nth-child(2)::before {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    var(--card-bg);
+}
+.about-stat-card.tilt-card:nth-child(3)::before {
+  background:
+    radial-gradient(circle at 10% 90%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    var(--card-bg);
+}
+.about-stat-card.tilt-card:nth-child(4)::before {
+  background:
+    radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    var(--card-bg);
+}
+
+/* Thin top-edge purple highlight — gently animates on hover */
+.stat-card-topline {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.9), transparent);
+  opacity: 0.45;
+  transform: scaleX(0.55);
+  transform-origin: center;
+  transition:
+    transform 0.45s var(--surface-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 0.4s ease;
+}
+
+.about-stat-card:hover .stat-card-topline {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .stat-card-top {
@@ -743,6 +796,9 @@ body {
   .about.reveal.active .about-stat-card {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .stat-card-topline {
     transition: none !important;
   }
 }
