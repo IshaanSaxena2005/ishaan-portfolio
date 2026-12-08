@@ -552,7 +552,7 @@ body {
   padding: 110px 8%;
 }
 .about-text {
-  max-width: 620px;
+  max-width: 540px;
 }
 .about-text h2 {
   font-size: 36px;
@@ -565,12 +565,12 @@ body {
 }
 .about-text p {
   font-size: 16px;
-  line-height: 1.82;
+  line-height: 1.88;
   color: var(--text-secondary);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .about-text p:last-of-type {
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 /* About Resume Button — matches about.png: flat #A855F7 pill, bold near-black
    label, generous horizontal padding, no outline (the reference button has no
