@@ -606,6 +606,7 @@ body {
 .about-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 20px;
   width: 100%;
 }
@@ -616,7 +617,8 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 168px;
+  height: 100%;
+  min-height: 172px;
   padding: 26px 24px 24px;
   border-radius: 18px;
   overflow: hidden;
@@ -651,26 +653,26 @@ body {
 /* Subtle per-card corner purple glow over charcoal/black base */
 .about-stat-card.tilt-card:nth-child(1)::before {
   background:
-    radial-gradient(circle at 92% 10%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 92% 10%, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0) 46%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 44%),
     var(--card-bg);
 }
 .about-stat-card.tilt-card:nth-child(2)::before {
   background:
-    radial-gradient(circle at 10% 12%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 10% 12%, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0) 46%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 44%),
     var(--card-bg);
 }
 .about-stat-card.tilt-card:nth-child(3)::before {
   background:
-    radial-gradient(circle at 10% 90%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 10% 90%, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0) 46%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 44%),
     var(--card-bg);
 }
 .about-stat-card.tilt-card:nth-child(4)::before {
   background:
-    radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.13) 0%, rgba(168, 85, 247, 0) 52%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0) 46%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 44%),
     var(--card-bg);
 }
 
