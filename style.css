@@ -1449,8 +1449,8 @@ body {
 @keyframes animate-path3 { 100% { stroke-dashoffset: 100; } }
 /* 95% */
 @keyframes animate-path4 { 100% { stroke-dashoffset: 25; } }
-/* 85% */
-@keyframes animate-path5 { 100% { stroke-dashoffset: 75; } }
+/* 90% */
+@keyframes animate-path5 { 100% { stroke-dashoffset: 50; } }
 /* 80% */
 @keyframes animate-path6 { 100% { stroke-dashoffset: 100; } }
 /* 75% */
