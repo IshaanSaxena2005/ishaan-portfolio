@@ -1727,14 +1727,27 @@ body {
   margin: 0 auto;
 }
 .timeline::after {
-  content: '';
+  display: none;
+}
+.exp-svg-line {
   position: absolute;
-  width: 2px;
-  background: var(--border-color);
   top: 0;
   bottom: 0;
-  left: 20px;
-  margin-left: -1px;
+  left: 19px;
+  width: 2px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.exp-svg-path {
+  stroke: rgba(168, 85, 247, 0.45);
+  stroke-width: 4;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+.experience.reveal.active .exp-svg-path {
+  stroke-dashoffset: 0;
 }
 .timeline-item {
   position: relative;
@@ -1742,6 +1755,27 @@ body {
   padding-left: 60px;
   margin-bottom: 40px;
 }
+.experience.reveal .timeline-item {
+  opacity: 0;
+  transition:
+    opacity 0.65s ease,
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.5s var(--surface-ease);
+}
+.experience.reveal .timeline-item:nth-of-type(1) {
+  transform: translateX(28px);
+}
+.experience.reveal .timeline-item:nth-of-type(2) {
+  transform: translateX(-28px);
+}
+.experience.reveal.active .timeline-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+.experience.reveal.active .timeline-item:nth-of-type(1) { transition-delay: 0.30s; }
+.experience.reveal.active .timeline-item:nth-of-type(2) { transition-delay: 0.46s; }
+
 .timeline-dot {
   position: absolute;
   width: 14px;
@@ -1752,6 +1786,34 @@ body {
   border-radius: 50%;
   box-shadow: none;
   z-index: 1;
+}
+.experience.reveal .timeline-dot {
+  opacity: 0;
+  transform: scale(0.25);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.experience.reveal.active .timeline-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+.experience.reveal.active .timeline-item:nth-of-type(1) .timeline-dot { transition-delay: 0.26s; }
+.experience.reveal.active .timeline-item:nth-of-type(2) .timeline-dot { transition-delay: 0.42s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-svg-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .experience.reveal .timeline-item,
+  .experience.reveal.active .timeline-item,
+  .experience.reveal .timeline-dot,
+  .experience.reveal.active .timeline-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 .timeline-date {
   color: var(--accent-purple);
