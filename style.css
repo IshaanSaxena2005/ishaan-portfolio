@@ -704,6 +704,36 @@ body {
 .about-text p:last-of-type {
   margin-bottom: 28px;
 }
+.about.reveal .about-text p,
+.about.reveal .about-text .btn-box {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.about.reveal.active .about-text p,
+.about.reveal.active .about-text .btn-box {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.65s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.about.reveal.active .about-text p:nth-of-type(1) { transition-delay: 0.28s; }
+.about.reveal.active .about-text p:nth-of-type(2) { transition-delay: 0.38s; }
+.about.reveal.active .about-text p:nth-of-type(3) { transition-delay: 0.48s; }
+.about.reveal.active .about-text .btn-box { transition-delay: 0.58s; }
+@media (prefers-reduced-motion: reduce) {
+  .about.reveal .about-text p,
+  .about.reveal .about-text .btn-box,
+  .about.reveal.active .about-text p,
+  .about.reveal.active .about-text .btn-box {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
 /* About Resume Button — matches about.png: flat #A855F7 pill, bold near-black
    label, generous horizontal padding, no outline (the reference button has no
    border of its own, just the fill). Size is scaled from the 1917px-wide
@@ -919,20 +949,20 @@ body {
 }
 
 .about.reveal.active .about-stat-card:nth-child(1) {
-  transition-delay: 0.08s;
+  transition-delay: 0.22s;
   transition-duration: 0.68s;
 }
 .about.reveal.active .about-stat-card:nth-child(2) {
-  transition-delay: 0.20s;
-  transition-duration: 0.76s;
+  transition-delay: 0.32s;
+  transition-duration: 0.74s;
 }
 .about.reveal.active .about-stat-card:nth-child(3) {
-  transition-delay: 0.32s;
-  transition-duration: 0.84s;
+  transition-delay: 0.42s;
+  transition-duration: 0.80s;
 }
 .about.reveal.active .about-stat-card:nth-child(4) {
-  transition-delay: 0.44s;
-  transition-duration: 0.92s;
+  transition-delay: 0.52s;
+  transition-duration: 0.86s;
 }
 
 @media (prefers-reduced-motion: reduce) {
