@@ -1863,6 +1863,44 @@ body {
   height: 350px;
   width: 100%;
 }
+
+/* Certifications: Staging the Focus entrance */
+.certifications.reveal .cert-card {
+  opacity: 0;
+  filter: blur(4px);
+  transform: perspective(1000px) translateZ(-42px) translateY(18px) scale(0.95);
+  transition:
+    opacity 0.65s ease,
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.5s var(--surface-ease);
+}
+.certifications.reveal.active .cert-card {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(1000px) translateZ(0) translateY(0) scale(1);
+}
+.certifications.reveal.active .cert-card.is-tilting {
+  transition-delay: 0s !important;
+}
+.certifications.reveal.active .cert-card:nth-child(3n+1) { transition-delay: 0.22s; }
+.certifications.reveal.active .cert-card:nth-child(3n+2) { transition-delay: 0.31s; }
+.certifications.reveal.active .cert-card:nth-child(3n+3) { transition-delay: 0.40s; }
+.certifications.reveal.active .cert-card:nth-child(n+4):nth-child(-n+6) { transition-delay: 0.34s; }
+.certifications.reveal.active .cert-card:nth-child(n+7):nth-child(-n+9) { transition-delay: 0.44s; }
+.certifications.reveal.active .cert-card:nth-child(n+10):nth-child(-n+12) { transition-delay: 0.54s; }
+.certifications.reveal.active .cert-card:nth-child(n+13) { transition-delay: 0.64s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .certifications.reveal .cert-card,
+  .certifications.reveal.active .cert-card {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
 .cert-header {
   display: flex;
   align-items: center;
