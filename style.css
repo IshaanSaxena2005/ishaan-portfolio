@@ -642,12 +642,22 @@ body {
   transition-delay: 0s !important;
 }
 
-.about-stat-card:hover {
-  border-color: rgba(168, 85, 247, 0.42);
+.about-stat-card:hover,
+.about-stat-card.tilt-card:hover {
+  border-color: rgba(168, 85, 247, 0.48);
   box-shadow:
-    0 22px 46px -18px rgba(0, 0, 0, 0.8),
-    0 0 28px -10px rgba(168, 85, 247, 0.28),
+    0 0 0 1px rgba(168, 85, 247, 0.18),
+    0 18px 36px -14px rgba(0, 0, 0, 0.78),
+    0 0 22px -8px rgba(168, 85, 247, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about.reveal.active .about-stat-card:hover:not(.is-tilting) {
+    transform: perspective(900px) translateY(-4px) translateZ(8px);
+    transition-delay: 0s;
+    transition-duration: 0.35s;
+  }
 }
 
 /* Subtle per-card corner purple glow over charcoal/black base */
