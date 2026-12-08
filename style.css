@@ -1463,8 +1463,8 @@ body {
 @keyframes animate-path10 { 100% { stroke-dashoffset: 75; } }
 /* 90% */
 @keyframes animate-path11 { 100% { stroke-dashoffset: 50; } }
-/* 85% */
-@keyframes animate-path12 { 100% { stroke-dashoffset: 75; } }
+/* 90% */
+@keyframes animate-path12 { 100% { stroke-dashoffset: 50; } }
 
 .radial-bar .percentage {
   position: absolute;
