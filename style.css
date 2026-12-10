@@ -830,21 +830,28 @@ body {
   opacity: 0;
   transform: translateY(18px);
 }
-.about.reveal.active .about-text p,
-.about.reveal.active .about-text .btn-box {
+.about.reveal.active .about-text p {
   opacity: 1;
   transform: translateY(0);
   transition:
     opacity 0.65s ease,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .about.reveal.active .about-text p:nth-of-type(1) { transition-delay: 0.28s; }
 .about.reveal.active .about-text p:nth-of-type(2) { transition-delay: 0.38s; }
 .about.reveal.active .about-text p:nth-of-type(3) { transition-delay: 0.48s; }
-.about.reveal.active .about-text .btn-box { transition-delay: 0.58s; }
+/* The button's entrance is an animation, not a delayed transition: a delay on
+   the transition also delays every hover-in and hover-out, which made the
+   Resume button feel slow. */
+.about.reveal.active .about-text .btn-box {
+  opacity: 1;
+  transform: translateY(0);
+  animation: about-btn-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.58s backwards;
+}
+@keyframes about-btn-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .about.reveal .about-text p,
   .about.reveal .about-text .btn-box,
@@ -853,6 +860,7 @@ body {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 /* About Resume Button — matches about.png: flat #A855F7 pill, bold near-black
@@ -869,7 +877,11 @@ body {
   color: #111111;
   font-weight: 700;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
   border: none;
   box-shadow: 0 6px 20px rgba(168, 85, 247, 0.32);
   position: relative;
