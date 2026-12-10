@@ -1958,7 +1958,8 @@ body {
 .timeline-item.exp-anim-init .timeline-content h3,
 .timeline-item.exp-anim-init .subheading,
 .timeline-item.exp-anim-init .timeline-highlights,
-.timeline-item.exp-anim-init .tech-pills {
+.timeline-item.exp-anim-init .tech-pills,
+.timeline-item.exp-anim-init .exp-cert-link {
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -1970,6 +1971,8 @@ body {
 .timeline-item.exp-anim-init.exp-visible .subheading { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
 .timeline-item.exp-anim-init.exp-visible .timeline-highlights { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
 .timeline-item.exp-anim-init.exp-visible .tech-pills { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
+.timeline-item.exp-anim-init.exp-visible .exp-cert-link { opacity: 1; transform: translateY(0); transition-delay: 0.40s; }
+.timeline-item.exp-anim-init.exp-visible .exp-cert-link:hover { transition-delay: 0s; }
 
 @media (hover: hover) and (pointer: fine) {
   .timeline-item:hover,
@@ -2024,6 +2027,7 @@ body {
   .timeline-item.exp-anim-init .subheading,
   .timeline-item.exp-anim-init .timeline-highlights,
   .timeline-item.exp-anim-init .tech-pills,
+  .timeline-item.exp-anim-init .exp-cert-link,
   .timeline-item.exp-anim-init .timeline-dot,
   .timeline-item.exp-anim-init.exp-visible .timeline-dot {
     opacity: 1 !important;
@@ -2061,6 +2065,45 @@ body {
 .timeline-highlights i {
   color: var(--accent-purple);
   margin-top: 3px;
+}
+
+/* Internship certificate link inside the experience timeline */
+.exp-cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 9px 18px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s var(--lift-ease, ease);
+}
+.exp-cert-link i {
+  color: var(--accent-purple);
+  transition: color 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .exp-cert-link:hover {
+    background: var(--accent-purple);
+    border-color: var(--accent-purple);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .exp-cert-link:hover i {
+    color: #fff;
+  }
+}
+.exp-cert-link:focus-visible {
+  outline: 2px solid rgba(192, 132, 252, 0.8);
+  outline-offset: 2px;
 }
 
 /* Certifications Section - Monochrome (preserve 3D hover) */
